@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FraudLens | Credit Card Fraud Detection</title>
+<link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brandmark" aria-hidden="true">F</div><div><strong>FraudLens</strong><span>Transaction intelligence</span></div></div>
+  <nav aria-label="Application">
+   <span class="nav-label">WORKSPACE</span>
+   <button class="nav active" data-tab="single"><span class="nav-icon">⌕</span> Single transaction</button>
+   <button class="nav" data-tab="batch"><span class="nav-icon">▤</span> Batch analysis</button>
+   <button class="nav" data-tab="model"><span class="nav-icon">◈</span> Model &amp; methodology</button>
+  </nav>
+  <div class="side-bottom">
+    <div class="status"><span class="dot"></span> Model ready <small>CPU inference · PyTorch</small></div>
+    <div class="course">CMP020L016<br><strong>Deep Learning Applications</strong><br>Milestone 3 · Local prototype</div>
+  </div>
+</aside>
+<main>
+  <header class="topbar"><span>Workspace / <strong id="breadcrumb">Single transaction</strong></span><span class="prototype">Educational prototype</span></header>
+  <div class="content">
+    <section id="single" class="tab">
+      <div class="pagehead"><div><p class="eyebrow">FRAUD DETECTION</p><h1>Single transaction analysis</h1><p>Assess an anonymised transaction using the trained deep learning model.</p></div></div>
+      <div class="overview">
+        <div class="metric"><span>Model</span><strong>PyTorch MLP</strong><small>31 engineered features</small></div>
+        <div class="metric"><span>Decision threshold</span><strong>{{ '%.2f'|format(threshold*100) }}%</strong><small>Selected on validation data</small></div>
+        <div class="metric"><span>Validation AUPRC</span><strong>0.8809</strong><small>Milestone 2 notebook</small></div>
+      </div>
+      <div class="main-grid">
+        <section class="card input-card">
+          <div class="card-heading"><div><h2>Transaction input</h2><p>All 30 original dataset features are required.</p></div><span class="tag">Raw features</span></div>
+          <div class="sample-row">
+            <label for="example">Try a synthetic example</label>
+            <div class="inline"><select id="example"><option value="">Choose a sample…</option>{% for e in examples %}<option value="{{loop.index0}}">{{ e.name }}</option>{% endfor %}</select><button id="load" type="button" class="secondary">Load sample</button></div>
+            <small id="sample-source">Examples are simulated and have no verified fraud label.</small>
+          </div>
+          <form id="single-form" novalidate>
+            <div class="top-fields">
+              <label class="field">Time <span>elapsed seconds</span><input name="Time" id="time" type="number" step="any" placeholder="0.00"></label>
+              <label class="field">Amount <span>transaction value</span><input name="Amount" id="amount" type="number" step="any" placeholder="0.00"></label>
+            </div>
+            <div class="pca-head"><h3>Anonymised PCA components</h3><small>V1–V28 supplied by the dataset</small></div>
+            <div class="pca-grid">{% for feature in pca %}<label class="field mini">{{feature}}<input type="number" step="any" name="{{feature}}" placeholder="0.00" aria-label="{{feature}}"></label>{% endfor %}</div>
+            <div id="single-error" class="alert error" role="alert" hidden></div>
+            <div class="form-actions"><button id="clear" type="button" class="secondary">Clear fields</button><button type="submit" id="predict" class="primary">Analyse transaction <span aria-hidden="true">→</span></button></div>
+          </form>
+        </section>
+        <aside class="result-column">
+          <section class="card result-card" aria-live="polite">
+            <div class="card-heading"><div><h2>Prediction result</h2><p>Model output and review recommendation</p></div></div>
+            <div id="empty-result" class="empty"><div class="empty-icon" aria-hidden="true">◎</div><h3>Ready to analyse</h3><p>Enter transaction features or load a sample, then select Analyse transaction.</p></div>
+            <div id="result-data" hidden>
+               <div id="risk-badge" class="risk-badge"><span></span><strong id="prediction-label"></strong></div>
+               <div class="score-line"><div><span>Fraud score</span><strong id="score-value">—</strong></div><span id="score-percent" class="muted"></span></div>
+               <div class="bar" role="meter" aria-label="Fraud score" aria-valuemin="0" aria-valuemax="100" id="meter"><div id="score-fill"></div><div class="threshold-mark" style="left:{{ threshold*100 }}%"></div></div>
+               <div class="scale"><span>0%</span><span>Threshold {{ '%.2f'|format(threshold*100) }}%</span><span>100%</span></div>
+               <dl class="result-details"><div><dt>Predicted class</dt><dd id="class-value"></dd></div><div><dt>Class confidence*</dt><dd id="confidence-value"></dd></div><div><dt>CPU processing time</dt><dd id="elapsed-value"></dd></div></dl>
+               <div id="recommendation" class="recommendation"></div>
+               <p class="fineprint">*Sigmoid-derived model confidence, not a calibrated probability or guarantee.</p>
+            </div>
+          </section>
+          <section class="card notice"><h3>Responsible use</h3><p>This research prototype supports demonstration and review only. It cannot verify real payments or make automated payment decisions. Do not enter card numbers or personal data.</p></section>
+          <section class="card compact"><h3>Inference pipeline</h3><div class="steps"><span>01 <b>Validate</b></span><span>02 <b>Transform</b></span><span>03 <b>Predict on CPU</b></span></div></section>
+        </aside>
+      </div>
+    </section>
+    <section id="batch" class="tab" hidden>
+      <div class="pagehead"><div><p class="eyebrow">FRAUD DETECTION</p><h1>Batch analysis</h1><p>Score multiple anonymised transactions from one CSV file.</p></div></div>
+      <div class="card batch-upload"><div><h2>Upload transaction file</h2><p>Required headers: Time, V1–V28 and Amount. Extra columns such as Class are ignored. Up to 10,000 rows and 20 MB.</p></div>
+        <form id="batch-form"><label for="csv-file" class="file-box"><span class="upload-symbol">↑</span><strong>Choose an anonymised CSV</strong><small>UTF-8 CSV only</small><input type="file" id="csv-file" name="file" accept=".csv,text/csv"></label><div class="form-actions"><a class="secondary link-button" href="{{url_for('example_csv')}}">Download sample CSV</a><button class="primary" id="batch-submit" type="submit">Analyse CSV →</button></div></form>
+        <div id="batch-error" class="alert error" role="alert" hidden></div>
+      </div>
+      <section id="batch-results" hidden aria-live="polite">
+      <div class="overview batch-metrics"><div class="metric"><span>Processed</span><strong id="batch-count"></strong><small>Valid transactions</small></div><div class="metric"><span>Potential fraud</span><strong id="batch-flagged" class="red"></strong><small>At or above model threshold</small></div><div class="metric"><span>Legitimate</span><strong id="batch-legit"></strong><small>Below model threshold</small></div></div>
+      <div class="card table-card"><div class="card-heading"><div><h2>Transaction results</h2><p id="batch-time"></p></div><button class="secondary" id="download-results">Export results CSV</button></div>
+      <div class="table-scroll"><table><thead><tr><th>Row</th><th>Fraud score</th><th>Prediction</th><th>Class confidence*</th></tr></thead><tbody id="batch-body"></tbody></table></div><p class="fineprint">*Scores are uncalibrated model outputs. Review flagged transactions; this is not an operational fraud system.</p></div>
+      </section>
+    </section>
+    <section id="model" class="tab" hidden>
+      <div class="pagehead"><div><p class="eyebrow">ABOUT THE MODEL</p><h1>Model &amp; methodology</h1><p>Deployment details from the supplied Milestone 2 notebook and checkpoint.</p></div></div>
+      <div class="overview"><div class="metric"><span>Validation AUPRC</span><strong>0.8809</strong><small>Average precision</small></div><div class="metric"><span>Precision / recall</span><strong>1.000 / 0.764</strong><small>Validation set</small></div><div class="metric"><span>Validation F1</span><strong>0.8660</strong><small>Not held-out test performance</small></div></div>
+      <div class="model-grid"><section class="card"><h2>Architecture &amp; deployment</h2><p>Supervised multi-layer perceptron with BatchNorm, ReLU and dropout (0.2). The saved validation-selected model is loaded once in evaluation mode.</p><div class="architecture"><div>31 <small>Inputs</small></div><b>→</b><div>64 <small>Hidden</small></div><b>→</b><div>32 <small>Hidden</small></div><b>→</b><div>1 <small>Logit</small></div></div><dl class="result-details"><div><dt>Parameters</dt><dd>{{'{:,}'.format(parameters)}}</dd></div><div><dt>Threshold</dt><dd>{{'%.6f'|format(threshold)}}</dd></div><div><dt>Device</dt><dd>CPU</dd></div></dl><h3>Preprocessing</h3><p>Apply log1p to Amount, encode Time as cyclical hour sine and cosine, retain V1–V28, then standardise using saved training-only means and standard deviations.</p></section>
+      <section class="card"><h2>Validation confusion matrix</h2><p>42,559 chronological validation transactions, from the original notebook output.</p><div class="matrix"><span></span><span>Pred. legitimate</span><span>Pred. fraud</span><span>Actual legitimate</span><div class="true-cell"><strong>42,504</strong><small>True negative</small></div><div><strong>0</strong><small>False positive</small></div><span>Actual fraud</span><div class="false-cell"><strong>13</strong><small>False negative</small></div><div class="true-cell"><strong>42</strong><small>True positive</small></div></div><p class="fineprint">These figures are historical validation results (not a fresh evaluation). Held-out test data are reserved for Milestone 4.</p></section>
+      <section class="card wide"><h2>Dataset and limitations</h2><p>Credit Card Fraud Detection (ULB/MLG, supplied Kaggle dataset): historic transactions with 28 anonymous PCA features. Strong class imbalance, unknown original PCA semantics, limited time window and possible drift constrain generalisation. The application requires the exact PCA features and cannot produce them from ordinary card details. Synthetic examples test software behaviour, not real-world accuracy.</p><p>Application processing is local and does not store uploaded transactions. Avoid real personal or payment data.</p></section></div>
+    </section>
+    <footer>FraudLens · CMP020L016 · Educational use only</footer>
+  </div>
+</main>
+</div>
+<script id="examples-data" type="application/json">{{examples|tojson}}</script>
+<script id="features-data" type="application/json">{{features|tojson}}</script>
+<script src="{{url_for('static', filename='app.js')}}" defer></script>
+</body>
+</html>
