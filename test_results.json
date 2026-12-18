@@ -1,0 +1,153 @@
+{
+  "environment": {
+    "python": "3.12.16",
+    "torch": "2.7.1+cpu",
+    "device": "CPU",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  },
+  "checkpoint_sha256": "b591cbc83124293e4e74fdd56ff60a3ca59dfc116c01fed20cefc29652ba7664",
+  "threshold": 0.7866349816322327,
+  "synthetic_examples_note": "Constructed off-dataset transactions, not verified real fraud or accuracy observations.",
+  "synthetic_unseen_and_parity": [
+    {
+      "input": "Routine simulation",
+      "notebook_reference_score": 1.6572037566220388e-05,
+      "flask_score": 1.6572037566220388e-05,
+      "absolute_difference": 0.0,
+      "predicted_class": 0,
+      "label": "Legitimate"
+    },
+    {
+      "input": "Variable simulation",
+      "notebook_reference_score": 0.005262232385575771,
+      "flask_score": 0.005262232385575771,
+      "absolute_difference": 0.0,
+      "predicted_class": 0,
+      "label": "Legitimate"
+    },
+    {
+      "input": "Anomalous simulation",
+      "notebook_reference_score": 0.9096262454986572,
+      "flask_score": 0.9096262454986572,
+      "absolute_difference": 0.0,
+      "predicted_class": 1,
+      "label": "Potential fraud"
+    }
+  ],
+  "validation_only_parity": [
+    {
+      "input": "Validation row 198608",
+      "notebook_reference_score": 3.065482815145515e-05,
+      "flask_score": 3.0654857255285606e-05,
+      "absolute_difference": 2.9103830456733704e-11,
+      "predicted_class": 0,
+      "label": "Legitimate"
+    },
+    {
+      "input": "Validation row 198609",
+      "notebook_reference_score": 4.2625297282938845e-06,
+      "flask_score": 4.2625379137462005e-06,
+      "absolute_difference": 8.185452315956354e-12,
+      "predicted_class": 0,
+      "label": "Legitimate"
+    },
+    {
+      "input": "Validation row 199180",
+      "notebook_reference_score": 0.8616560697555542,
+      "flask_score": 0.8616560697555542,
+      "absolute_difference": 0.0,
+      "predicted_class": 1,
+      "label": "Potential fraud"
+    }
+  ],
+  "test_checks": [
+    {
+      "test": "Home page loads",
+      "status": "PASS"
+    },
+    {
+      "test": "Health endpoint reports CPU readiness",
+      "status": "PASS"
+    },
+    {
+      "test": "Three synthetic inputs match notebook reference to 3 decimals",
+      "status": "PASS"
+    },
+    {
+      "test": "Three original validation-only rows match notebook reference",
+      "status": "PASS"
+    },
+    {
+      "test": "Saved training means match original CSV",
+      "status": "PASS"
+    },
+    {
+      "test": "Saved training standard deviations match original CSV",
+      "status": "PASS"
+    },
+    {
+      "test": "Empty transaction returns HTTP 400 and message",
+      "status": "PASS"
+    },
+    {
+      "test": "Missing component returns HTTP 400 and message",
+      "status": "PASS"
+    },
+    {
+      "test": "Non-numeric component returns HTTP 400 and message",
+      "status": "PASS"
+    },
+    {
+      "test": "Non-finite component returns HTTP 400 and message",
+      "status": "PASS"
+    },
+    {
+      "test": "Negative amount returns HTTP 400 and message",
+      "status": "PASS"
+    },
+    {
+      "test": "Negative time returns HTTP 400 and message",
+      "status": "PASS"
+    },
+    {
+      "test": "Valid CSV batch: 3 results",
+      "status": "PASS"
+    },
+    {
+      "test": "Batch agrees with single predictions",
+      "status": "PASS"
+    },
+    {
+      "test": "Wrong extension returns HTTP 400 and message",
+      "status": "PASS"
+    },
+    {
+      "test": "Wrong headers returns HTTP 400 and message",
+      "status": "PASS"
+    },
+    {
+      "test": "Empty file returns HTTP 400 and message",
+      "status": "PASS"
+    },
+    {
+      "test": "Header-only returns HTTP 400 and message",
+      "status": "PASS"
+    },
+    {
+      "test": "Invalid UTF-8 returns HTTP 400 and message",
+      "status": "PASS"
+    },
+    {
+      "test": "Invalid row returns HTTP 400 and message",
+      "status": "PASS"
+    }
+  ],
+  "cpu_timing": {
+    "method": "100 warm single predictions, includes validation, preprocessing and forward pass; excludes HTTP and rendering",
+    "median_ms": 0.1181984999902852,
+    "mean_ms": 0.1498788899993997,
+    "p95_ms": 0.2012122999019538
+  }
+}
