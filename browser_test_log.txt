@@ -1,0 +1,9 @@
+127.0.0.1 - - [16/Dec/2026 09:10:17] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 09:10:17] "GET /static/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 09:10:17] "GET /static/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 09:10:17] "POST /api/predict HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 09:10:18] "[31m[1mPOST /api/predict HTTP/1.1[0m" 400 -
+127.0.0.1 - - [16/Dec/2026 09:10:18] "POST /api/batch HTTP/1.1" 200 -
+UI prediction: 0.909626
+Invalid input: Missing value for Time. All 30 fields are required.
+PASS: browser navigation, sample load, prediction, invalid input, batch, export and mobile layout.
